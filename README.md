@@ -25,6 +25,7 @@ Keyboard: type a character to guess it, press **Space** to replay, and press **E
 | `sw.js` | The service worker, which caches the app for offline use |
 | `icons/` | App icons, 192 and 512 px |
 | `screenshot.png` | The screenshot above |
+| `LICENSE` | The MIT License |
 
 ### Run
 
@@ -39,3 +40,7 @@ Then open http://localhost:8765. Opening `index.html` straight from disk loads t
 The page loads its two typefaces from Google Fonts. The service worker keeps a copy after the first visit, so the typefaces are there offline too.
 
 When you change a cached file, bump `CACHE` in `sw.js` so returning visitors get the new version.
+
+### License
+
+MIT. See [LICENSE](LICENSE).
