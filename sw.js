@@ -9,7 +9,7 @@
 
 'use strict';
 
-const CACHE = 'morse-trainer-v3';
+const CACHE = 'morse-trainer-v4';
 
 const APP_SHELL = [
   './',

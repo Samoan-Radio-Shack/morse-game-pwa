@@ -421,6 +421,39 @@ body {
   .grid[data-mode="LETTERS_AND_DIGITS"] .cell-pattern { font-size: 18px; letter-spacing: 1.5px; }
 }
 
+/* Wide screens: lay the keys out as a QWERTY keyboard, number row first.
+   app.js gives each key its row and its first column on a grid of 20
+   half-key columns. Keys are narrower than in the A–Z grid, so each pattern
+   scales to its key's width, up to the sizes above. */
+@media (min-width: 700px) {
+  .grid,
+  .grid[data-mode] {
+    grid-template-columns: repeat(20, minmax(0, 1fr));
+    gap: 10px 8px;
+  }
+  .cell {
+    grid-row: var(--kb-row);
+    grid-column: var(--kb-col) / span 2;
+    container-type: inline-size;
+  }
+  .cell-pattern,
+  .grid[data-mode] .cell-pattern {
+    font-size: min(26px, 40cqi);
+    letter-spacing: min(3px, 2.5cqi);
+    height: 28px;
+    line-height: 28px;
+  }
+  .cell[data-kind="digit"] .cell-pattern,
+  .grid[data-mode] .cell[data-kind="digit"] .cell-pattern {
+    font-size: min(30px, 32cqi);
+    letter-spacing: min(3px, 2cqi);
+  }
+}
+/* Room for wider keys, and so larger patterns, on large screens */
+@media (min-width: 1000px) {
+  .panel { max-width: 960px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
