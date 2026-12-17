@@ -9,6 +9,7 @@ Learn Morse code by ear. The app plays a character as a 700 Hz tone, and you pic
 - Tap a key or press **Replay** to hear the first character. Browsers don't play sound until you interact with the page.
 - Pick the character you heard, from the grid or by typing it. A right answer scores and moves on. A wrong answer counts against your accuracy, resets your streak, and leaves the round open for another try.
 - **Mode** chooses letters (A–Z), digits (0–9) or both.
+- On screens 700 px wide or more the keys are laid out as a QWERTY keyboard, with the number row on top. Narrower screens show them in a grid, A–Z then 0–9.
 - **Show patterns** writes each character's dots and dashes under it.
 - **Skip** moves to a new character. **Reset stats** clears the score, streak and accuracy.
 

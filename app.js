@@ -43,6 +43,27 @@ const MODES = {
   LETTERS_AND_DIGITS: charsRange('A', 'Z').concat(charsRange('0', '9')),
 };
 
+/**
+ * QWERTY rows, number row first. On wide screens style.css lays the keys out
+ * this way; on narrow ones they keep the mode's A–Z / 0–9 order.
+ */
+const KEYBOARD_ROWS = ['1234567890', 'QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
+
+/**
+ * Where each character sits on the keyboard, for the characters in play:
+ * its row (1-based, counting only rows in use) and its first column on a
+ * grid of 20 half-key columns, so shorter rows sit centred and staggered.
+ */
+function keyboardPositions(chars) {
+  const rows = KEYBOARD_ROWS.filter((row) => chars.some((c) => row.includes(c)));
+  const pos = new Map();
+  rows.forEach((row, r) => {
+    const offset = 10 - row.length;            // half-keys of indent each side
+    [...row].forEach((c, i) => pos.set(c, { row: r + 1, col: offset + i * 2 + 1 }));
+  });
+  return pos;
+}
+
 function charsRange(from, to) {
   const out = [];
   for (let c = from.charCodeAt(0); c <= to.charCodeAt(0); c++) {
@@ -365,12 +386,16 @@ const UI = {
     this.cells.clear();
 
     const chars = Game.characters();
+    const keys = keyboardPositions(chars);
     this.grid.dataset.mode = Game.mode;   // style.css sets the columns per mode
 
     for (const c of chars) {
       const cell = document.createElement('button');
       cell.className = 'cell' + (this.showPatterns ? ' show-pattern' : '');
       cell.type = 'button';
+      cell.dataset.kind = /[0-9]/.test(c) ? 'digit' : 'letter';
+      cell.style.setProperty('--kb-row', keys.get(c).row);
+      cell.style.setProperty('--kb-col', keys.get(c).col);
       cell.setAttribute('aria-label', `Letter ${c}`);
 
       const glyph = document.createElement('span');
