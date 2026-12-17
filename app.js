@@ -336,7 +336,7 @@ const UI = {
     window.addEventListener('keydown', (e) => {
       if (!document.getElementById('about-overlay').hidden) return; // dialog open
       const k = e.key.toUpperCase();
-      if (k === 'R' || e.key === ' ') { e.preventDefault(); this.playCurrent(); return; }
+      if (e.key === ' ') { e.preventDefault(); this.playCurrent(); return; }
       if (e.key === 'Enter') { this.newRound(true); return; }
       if (MORSE[k] && Game.characters().includes(k)) {
         e.preventDefault();

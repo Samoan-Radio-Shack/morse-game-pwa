@@ -12,7 +12,7 @@ Learn Morse code by ear. The app plays a character as a 700 Hz tone, and you pic
 - **Show patterns** writes each character's dots and dashes under it.
 - **Skip** moves to a new character. **Reset stats** clears the score, streak and accuracy.
 
-Keyboard: type a character to guess it, press **Space** or **R** to replay, and press **Enter** to skip. Because **R** replays, guess R from the grid.
+Keyboard: type a character to guess it, press **Space** to replay, and press **Enter** to skip.
 
 ### Files
 
