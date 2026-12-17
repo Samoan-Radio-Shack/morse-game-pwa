@@ -365,8 +365,7 @@ const UI = {
     this.cells.clear();
 
     const chars = Game.characters();
-    const cols = chars.length <= 10 ? 5 : 6;
-    this.grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+    this.grid.dataset.mode = Game.mode;   // style.css sets the columns per mode
 
     for (const c of chars) {
       const cell = document.createElement('button');
@@ -380,7 +379,8 @@ const UI = {
 
       const pat = document.createElement('span');
       pat.className = 'cell-pattern';
-      pat.textContent = MorseCodec.forChar(c);
+      // Middle dots and minus signs sit on one line and read heavier than '.' and '-'
+      pat.textContent = MorseCodec.forChar(c).replace(/\./g, '\u00B7').replace(/-/g, '\u2212');
 
       cell.append(glyph, pat);
       cell.addEventListener('click', () => this.onGuess(c));
