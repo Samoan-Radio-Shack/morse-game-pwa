@@ -366,7 +366,7 @@ const UI = {
 
     const chars = Game.characters();
     const cols = chars.length <= 10 ? 5 : 6;
-    this.grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+    this.grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
 
     for (const c of chars) {
       const cell = document.createElement('button');
