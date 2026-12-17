@@ -1,27 +1,41 @@
-## Morse Code Trainer PWA
+## Morse Trainer PWA
 
-Progressive Web App that converts text ↔ Morse code with optional audio playback.
+Learn Morse code by ear. The app plays a character as a 700 Hz tone, and you pick that character from the grid. It runs in the browser, installs as a Progressive Web App, and works offline once it has loaded.
 
 ![GUI](screenshot.png)
 
-## Files
+### How to play
+
+- Tap a key or press **Replay** to hear the first character. Browsers don't play sound until you interact with the page.
+- Pick the character you heard, from the grid or by typing it. A right answer scores and moves on. A wrong answer counts against your accuracy, resets your streak, and leaves the round open for another try.
+- **Mode** chooses letters (A–Z), digits (0–9) or both.
+- **Show patterns** writes each character's dots and dashes under it.
+- **Skip** moves to a new character. **Reset stats** clears the score, streak and accuracy.
+
+Keyboard: type a character to guess it, press **Space** or **R** to replay, and press **Enter** to skip. Because **R** replays, guess R from the grid.
+
+### Files
 
 | File | Description |
 |------|-------------|
-| `app.js` | JavaScript app code |
-| `index.html` | Application entry point/GUI |
-| `manifest.json` | Application manifest |
-| `README.md` | Release notes and instructions |
-| `styles.css` | UI stylesheet |
-| `sw.js` | Audio tone playback via `javax.sound` |
-| `MorseConverterTest.java` | JUnit 5 unit tests |
-| `pom.xml` | Maven build file |
-
-### Supported Characters
-
-- Letters: A–Z (case-insensitive)
-- Digits: 0–9
-- Punctuation: `. , ? ! - / @ ( )`
+| `index.html` | The page and its layout |
+| `app.js` | The game: Morse table, rounds and scoring, Web Audio tone, oscilloscope and controls |
+| `style.css` | The stylesheet |
+| `manifest.json` | The web app manifest, for installing the app |
+| `sw.js` | The service worker, which caches the app for offline use |
+| `icons/` | App icons, 192 and 512 px |
+| `screenshot.png` | The screenshot above |
 
 ### Run
-To operate properly this app needs to be run from an HTTP server running SSL
+
+Service workers only run on a secure origin, so serve the folder over HTTPS, or from `localhost` while developing:
+
+```bash
+python3 -m http.server 8765
+```
+
+Then open http://localhost:8765. Opening `index.html` straight from disk loads the game, but it won't install or work offline.
+
+The page loads its two typefaces from Google Fonts. The service worker keeps a copy after the first visit, so the typefaces are there offline too.
+
+When you change a cached file, bump `CACHE` in `sw.js` so returning visitors get the new version.
